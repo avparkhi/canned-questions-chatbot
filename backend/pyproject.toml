@@ -1,0 +1,24 @@
+[project]
+name = "smart-frontend-backend"
+version = "0.1.0"
+description = "Canned-question chatbot backend: Strands Agent (Sonnet answers) + Bedrock Haiku selector"
+requires-python = ">=3.13"
+dependencies = [
+  "strands-agents>=0.2",
+  "strands-agents-tools>=0.2",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pyyaml>=6.0",
+  "python-dotenv>=1.0",
+  "boto3>=1.35",
+  "sse-starlette>=2.1",
+  "ag-ui-protocol>=0.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

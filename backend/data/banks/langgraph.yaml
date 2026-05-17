@@ -1,0 +1,62 @@
+# LangGraph question bank. Same schema as the other banks.
+# Tag `intro` = shown on empty thread (max 4 picked).
+
+- id: q_01
+  text: "What is LangGraph?"
+  tags: [langgraph, intro]
+
+- id: q_02
+  text: "How is LangGraph different from plain LangChain?"
+  tags: [langgraph, intro, compare]
+
+- id: q_03
+  text: "What is a StateGraph and when should I use it?"
+  tags: [langgraph, intro, state]
+
+- id: q_04
+  text: "How do nodes and edges work in a LangGraph agent?"
+  tags: [langgraph, intro, internals]
+
+- id: q_05
+  text: "What's the difference between plain edges and conditional edges?"
+  tags: [langgraph, internals, routing]
+
+- id: q_06
+  text: "How do I add memory and state persistence to a LangGraph agent?"
+  tags: [langgraph, memory, checkpoints]
+
+- id: q_07
+  text: "How does checkpointing work in LangGraph?"
+  tags: [langgraph, checkpoints, persistence]
+
+- id: q_08
+  text: "How do I add human-in-the-loop pauses to a graph?"
+  tags: [langgraph, human-in-the-loop]
+
+- id: q_09
+  text: "How do I stream events from a LangGraph agent?"
+  tags: [langgraph, streaming]
+
+- id: q_10
+  text: "What is LangGraph Studio and when is it useful?"
+  tags: [langgraph, tooling, debugging]
+
+- id: q_11
+  text: "How does LangGraph integrate with LangSmith for tracing?"
+  tags: [langgraph, observability, langsmith]
+
+- id: q_12
+  text: "How do I build a multi-agent system with LangGraph?"
+  tags: [langgraph, multi-agent]
+
+- id: q_13
+  text: "How do I handle errors and retries inside a graph?"
+  tags: [langgraph, errors, retries]
+
+- id: q_14
+  text: "What's the difference between MessageGraph and StateGraph?"
+  tags: [langgraph, internals, compare]
+
+- id: q_15
+  text: "How is LangGraph different from CrewAI?"
+  tags: [langgraph, compare]

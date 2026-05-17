@@ -1,0 +1,118 @@
+# Curated bank — owned by us. The LLM may select IDs from here but cannot invent new entries.
+# Keep ids stable; the selector returns ids and the frontend looks up text by id.
+# Tag `intro` marks questions shown on an empty thread.
+
+- id: q_01
+  text: "What is AWS Strands Agents?"
+  tags: [strands, intro]
+
+- id: q_02
+  text: "How is Strands different from LangChain or LlamaIndex?"
+  tags: [strands, intro, compare]
+
+- id: q_03
+  text: "Which AWS Bedrock models does Strands support by default?"
+  tags: [bedrock, intro, models]
+
+- id: q_04
+  text: "What does an agent loop actually do in Strands?"
+  tags: [strands, intro, internals]
+
+- id: q_05
+  text: "How does Strands handle session state across turns?"
+  tags: [strands, sessions]
+
+- id: q_06
+  text: "What is FileSessionManager and when should I use it?"
+  tags: [strands, sessions]
+
+- id: q_07
+  text: "How do I add custom tools to a Strands agent?"
+  tags: [strands, tools]
+
+- id: q_08
+  text: "How do I stream responses from a Strands agent over HTTP?"
+  tags: [strands, streaming]
+
+- id: q_09
+  text: "How do I override the default Bedrock model in Strands?"
+  tags: [strands, bedrock, models]
+
+- id: q_10
+  text: "What is Bedrock cross-region inference and why do I need it?"
+  tags: [bedrock, deployment]
+
+- id: q_11
+  text: "How is Claude Haiku 4.5 different from Sonnet 4.6 for routing tasks?"
+  tags: [bedrock, models, compare]
+
+- id: q_12
+  text: "What are Bedrock Structured Outputs and when should I use them?"
+  tags: [bedrock, structured-output]
+
+- id: q_13
+  text: "How do I force a tool call with tool_choice on Bedrock?"
+  tags: [bedrock, tools, structured-output]
+
+- id: q_14
+  text: "Should I use Strands' Agent or call boto3 Bedrock directly?"
+  tags: [strands, bedrock, compare]
+
+- id: q_15
+  text: "How do I deploy a Strands agent to AWS Lambda?"
+  tags: [strands, deployment]
+
+- id: q_16
+  text: "What's the cheapest model on Bedrock for high-volume routing?"
+  tags: [bedrock, models, cost]
+
+- id: q_17
+  text: "How do I limit conversation history length in Strands?"
+  tags: [strands, sessions]
+
+- id: q_18
+  text: "How do agent hooks and guardrails work in Strands?"
+  tags: [strands, hooks, guardrails]
+
+- id: q_19
+  text: "Can a Strands agent call other Strands agents (multi-agent)?"
+  tags: [strands, multi-agent]
+
+- id: q_20
+  text: "How do I debug what an agent is doing turn-by-turn?"
+  tags: [strands, debugging]
+
+# Added for the "multi-step reasoning / tool integration / guardrails" answer cluster.
+- id: q_21
+  text: "How does a Strands agent decompose a complex task into smaller steps?"
+  tags: [strands, reasoning, internals]
+
+- id: q_22
+  text: "How do I expose a Lambda function as a tool to a Strands agent?"
+  tags: [strands, tools, lambda, deployment]
+
+- id: q_23
+  text: "Can a Strands agent query a Bedrock Knowledge Base for RAG?"
+  tags: [strands, tools, knowledge-base, rag]
+
+- id: q_24
+  text: "How do I attach Bedrock Guardrails to a Strands agent for content filtering?"
+  tags: [strands, guardrails, safety]
+
+- id: q_25
+  text: "How do I call an external REST API from inside a Strands tool?"
+  tags: [strands, tools, integrations]
+
+# Added for the "What is Strands? / Strands vs LangChain" answer cluster —
+# topics those answers raise but the existing bank doesn't drill into.
+- id: q_26
+  text: "How is Strands different from Amazon Bedrock Agents (the managed service)?"
+  tags: [strands, compare, bedrock]
+
+- id: q_27
+  text: "How do I connect MCP (Model Context Protocol) tools to a Strands agent?"
+  tags: [strands, tools, mcp]
+
+- id: q_28
+  text: "What built-in tools come with the strands_tools package?"
+  tags: [strands, tools, intro]

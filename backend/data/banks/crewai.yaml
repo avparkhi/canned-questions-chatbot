@@ -1,0 +1,62 @@
+# CrewAI question bank. Same schema as the other banks.
+# Tag `intro` = shown on empty thread (max 4 picked).
+
+- id: q_01
+  text: "What is CrewAI?"
+  tags: [crewai, intro]
+
+- id: q_02
+  text: "How do Agents, Tasks, and Crews work together in CrewAI?"
+  tags: [crewai, intro, internals]
+
+- id: q_03
+  text: "What's the difference between sequential and hierarchical Process?"
+  tags: [crewai, intro, process]
+
+- id: q_04
+  text: "How do I define a custom agent role with a goal and backstory?"
+  tags: [crewai, intro, agents]
+
+- id: q_05
+  text: "How do I add tools to a CrewAI agent?"
+  tags: [crewai, tools]
+
+- id: q_06
+  text: "How does delegation between agents work in a crew?"
+  tags: [crewai, delegation, multi-agent]
+
+- id: q_07
+  text: "How does CrewAI handle agent memory?"
+  tags: [crewai, memory]
+
+- id: q_08
+  text: "How do I integrate CrewAI with LangChain tools?"
+  tags: [crewai, tools, langchain]
+
+- id: q_09
+  text: "How do I add callbacks to monitor agent and task execution?"
+  tags: [crewai, observability, callbacks]
+
+- id: q_10
+  text: "How does CrewAI compare to LangGraph?"
+  tags: [crewai, compare]
+
+- id: q_11
+  text: "How does CrewAI compare to Microsoft AutoGen?"
+  tags: [crewai, compare]
+
+- id: q_12
+  text: "How do I deploy a CrewAI crew to production?"
+  tags: [crewai, deployment]
+
+- id: q_13
+  text: "What's the difference between Manager and Worker agents in hierarchical mode?"
+  tags: [crewai, process, agents]
+
+- id: q_14
+  text: "Can I run CrewAI with local LLMs like Ollama instead of OpenAI?"
+  tags: [crewai, llm, local]
+
+- id: q_15
+  text: "How do I share context and outputs between tasks in a crew?"
+  tags: [crewai, tasks, context]

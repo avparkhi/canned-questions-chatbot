@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+
+# Env files — never commit. .env.example is the template that DOES get committed.
+.env
+.env.local
+.env.*.local
+
+# Conversation sessions on disk (per-user, per-topic chat history)
+backend/sessions/
+
+# Playwright MCP scratch dir
+**/.playwright-mcp/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
