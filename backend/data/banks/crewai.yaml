@@ -1,62 +1,139 @@
-# CrewAI question bank. Same schema as the other banks.
-# Tag `intro` = shown on empty thread (max 4 picked).
+# CrewAI question bank. v3 curiosity-engine annotations included.
 
 - id: q_01
   text: "What is CrewAI?"
   tags: [crewai, intro]
+  concept: crewai_intro
+  kind: intro
+  prereqs: []
+  unlocks: [crewai_intro]
 
 - id: q_02
   text: "How do Agents, Tasks, and Crews work together in CrewAI?"
   tags: [crewai, intro, internals]
+  concept: agents_tasks_crews
+  kind: intro
+  prereqs: [crewai_intro]
+  unlocks: [agents_tasks_crews]
 
 - id: q_03
   text: "What's the difference between sequential and hierarchical Process?"
   tags: [crewai, intro, process]
+  concept: process_compare
+  kind: compare
+  prereqs: [agents_tasks_crews]
+  unlocks: [process_compare]
 
 - id: q_04
-  text: "How do I define a custom agent role with a goal and backstory?"
+  text: "How do I define a custom agent role and backstory?"
   tags: [crewai, intro, agents]
+  concept: agent_roles
+  kind: depth
+  prereqs: [agents_tasks_crews]
+  unlocks: [agent_roles]
 
 - id: q_05
   text: "How do I add tools to a CrewAI agent?"
   tags: [crewai, tools]
+  concept: crew_tools
+  kind: adjacent
+  prereqs: [crewai_intro]
+  unlocks: [crew_tools]
 
 - id: q_06
   text: "How does delegation between agents work in a crew?"
   tags: [crewai, delegation, multi-agent]
+  concept: delegation
+  kind: depth
+  prereqs: [agents_tasks_crews]
+  unlocks: [delegation]
 
 - id: q_07
   text: "How does CrewAI handle agent memory?"
   tags: [crewai, memory]
+  concept: memory
+  kind: adjacent
+  prereqs: [crewai_intro]
+  unlocks: [memory]
 
 - id: q_08
   text: "How do I integrate CrewAI with LangChain tools?"
   tags: [crewai, tools, langchain]
+  concept: langchain_interop
+  kind: depth
+  prereqs: [crew_tools]
+  unlocks: [langchain_interop]
 
 - id: q_09
   text: "How do I add callbacks to monitor agent and task execution?"
   tags: [crewai, observability, callbacks]
+  concept: callbacks
+  kind: adjacent
+  prereqs: [agents_tasks_crews]
+  unlocks: [callbacks]
 
 - id: q_10
   text: "How does CrewAI compare to LangGraph?"
   tags: [crewai, compare]
+  concept: crewai_vs_langgraph
+  kind: compare
+  prereqs: [crewai_intro]
+  unlocks: [crewai_vs_langgraph]
 
 - id: q_11
   text: "How does CrewAI compare to Microsoft AutoGen?"
   tags: [crewai, compare]
+  concept: crewai_vs_autogen
+  kind: compare
+  prereqs: [crewai_intro]
+  unlocks: [crewai_vs_autogen]
 
 - id: q_12
   text: "How do I deploy a CrewAI crew to production?"
   tags: [crewai, deployment]
+  concept: deployment
+  kind: adjacent
+  prereqs: [agents_tasks_crews]
+  unlocks: [deployment]
 
 - id: q_13
   text: "What's the difference between Manager and Worker agents in hierarchical mode?"
   tags: [crewai, process, agents]
+  concept: manager_worker
+  kind: depth
+  prereqs: [process_compare]
+  unlocks: [manager_worker]
 
 - id: q_14
   text: "Can I run CrewAI with local LLMs like Ollama instead of OpenAI?"
   tags: [crewai, llm, local]
+  concept: local_llm
+  kind: adjacent
+  prereqs: [crewai_intro]
+  unlocks: [local_llm]
 
 - id: q_15
   text: "How do I share context and outputs between tasks in a crew?"
   tags: [crewai, tasks, context]
+  concept: task_context
+  kind: depth
+  prereqs: [agents_tasks_crews]
+  unlocks: [task_context]
+
+# v3.1 — counterfactual + creative kinds
+
+- id: q_16
+  text: "What if two agents disagree on a task outcome?"
+  tags: [crewai, edge-cases, multi-agent]
+  concept: agent_disagreement
+  kind: counterfactual
+  prereqs: [delegation]
+  unlocks: [agent_disagreement]
+
+- id: q_17
+  text: "Could a CrewAI team write and review code together?"
+  tags: [crewai, ideas, use-cases]
+  concept: code_review_crew
+  kind: creative
+  prereqs: [agents_tasks_crews]
+  unlocks: [code_review_crew]

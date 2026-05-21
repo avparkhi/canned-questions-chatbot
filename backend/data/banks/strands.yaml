@@ -1,118 +1,263 @@
 # Curated bank — owned by us. The LLM may select IDs from here but cannot invent new entries.
 # Keep ids stable; the selector returns ids and the frontend looks up text by id.
-# Tag `intro` marks questions shown on an empty thread.
+#
+# v3 fields (curiosity engine):
+#   concept  — the primary concept this Q is "about"
+#   kind     — intro | depth | adjacent | synthesis | compare
+#   prereqs  — concepts the user should have covered first
+#   unlocks  — concepts added to the journey when this Q is asked
+#
+# Tag `intro` is the v2 marker for empty-thread chips. `kind: intro`
+# is the v3 generalization. Keep both for now.
 
 - id: q_01
   text: "What is AWS Strands Agents?"
   tags: [strands, intro]
+  concept: strands_intro
+  kind: intro
+  prereqs: []
+  unlocks: [strands_intro]
 
 - id: q_02
   text: "How is Strands different from LangChain or LlamaIndex?"
   tags: [strands, intro, compare]
+  concept: strands_vs_langchain
+  kind: compare
+  prereqs: [strands_intro]
+  unlocks: [strands_vs_langchain, framework_compare]
 
 - id: q_03
   text: "Which AWS Bedrock models does Strands support by default?"
   tags: [bedrock, intro, models]
+  concept: bedrock_models
+  kind: intro
+  prereqs: []
+  unlocks: [bedrock_models]
 
 - id: q_04
   text: "What does an agent loop actually do in Strands?"
   tags: [strands, intro, internals]
+  concept: agent_loop
+  kind: depth
+  prereqs: [strands_intro]
+  unlocks: [agent_loop]
 
 - id: q_05
   text: "How does Strands handle session state across turns?"
   tags: [strands, sessions]
+  concept: sessions
+  kind: intro
+  prereqs: [strands_intro]
+  unlocks: [sessions]
 
 - id: q_06
   text: "What is FileSessionManager and when should I use it?"
   tags: [strands, sessions]
+  concept: file_session_manager
+  kind: depth
+  prereqs: [sessions]
+  unlocks: [file_session_manager, persistence]
 
 - id: q_07
   text: "How do I add custom tools to a Strands agent?"
   tags: [strands, tools]
+  concept: custom_tools
+  kind: intro
+  prereqs: [strands_intro]
+  unlocks: [custom_tools, tools]
 
 - id: q_08
   text: "How do I stream responses from a Strands agent over HTTP?"
   tags: [strands, streaming]
+  concept: streaming
+  kind: adjacent
+  prereqs: [strands_intro]
+  unlocks: [streaming]
 
 - id: q_09
   text: "How do I override the default Bedrock model in Strands?"
   tags: [strands, bedrock, models]
+  concept: model_override
+  kind: depth
+  prereqs: [bedrock_models]
+  unlocks: [model_override]
 
 - id: q_10
   text: "What is Bedrock cross-region inference and why do I need it?"
   tags: [bedrock, deployment]
+  concept: cross_region_inference
+  kind: adjacent
+  prereqs: [bedrock_models]
+  unlocks: [cross_region_inference]
 
 - id: q_11
   text: "How is Claude Haiku 4.5 different from Sonnet 4.6 for routing tasks?"
   tags: [bedrock, models, compare]
+  concept: model_compare
+  kind: compare
+  prereqs: [bedrock_models]
+  unlocks: [model_compare]
 
 - id: q_12
   text: "What are Bedrock Structured Outputs and when should I use them?"
   tags: [bedrock, structured-output]
+  concept: structured_outputs
+  kind: adjacent
+  prereqs: []
+  unlocks: [structured_outputs]
 
 - id: q_13
   text: "How do I force a tool call with tool_choice on Bedrock?"
   tags: [bedrock, tools, structured-output]
+  concept: tool_choice
+  kind: synthesis
+  prereqs: [tools, structured_outputs]
+  unlocks: [tool_choice]
 
 - id: q_14
   text: "Should I use Strands' Agent or call boto3 Bedrock directly?"
   tags: [strands, bedrock, compare]
+  concept: strands_vs_boto3
+  kind: compare
+  prereqs: [strands_intro]
+  unlocks: [strands_vs_boto3]
 
 - id: q_15
   text: "How do I deploy a Strands agent to AWS Lambda?"
   tags: [strands, deployment]
+  concept: lambda_deployment
+  kind: adjacent
+  prereqs: [strands_intro]
+  unlocks: [lambda_deployment]
 
 - id: q_16
   text: "What's the cheapest model on Bedrock for high-volume routing?"
   tags: [bedrock, models, cost]
+  concept: cost_optimization
+  kind: depth
+  prereqs: [bedrock_models]
+  unlocks: [cost_optimization]
 
 - id: q_17
   text: "How do I limit conversation history length in Strands?"
   tags: [strands, sessions]
+  concept: history_limits
+  kind: depth
+  prereqs: [sessions]
+  unlocks: [history_limits]
 
 - id: q_18
   text: "How do agent hooks and guardrails work in Strands?"
   tags: [strands, hooks, guardrails]
+  concept: hooks_guardrails
+  kind: adjacent
+  prereqs: [strands_intro]
+  unlocks: [hooks_guardrails]
 
 - id: q_19
   text: "Can a Strands agent call other Strands agents (multi-agent)?"
   tags: [strands, multi-agent]
+  concept: multi_agent
+  kind: synthesis
+  prereqs: [strands_intro, tools]
+  unlocks: [multi_agent]
 
 - id: q_20
   text: "How do I debug what an agent is doing turn-by-turn?"
   tags: [strands, debugging]
+  concept: debugging
+  kind: adjacent
+  prereqs: [agent_loop]
+  unlocks: [debugging]
 
-# Added for the "multi-step reasoning / tool integration / guardrails" answer cluster.
 - id: q_21
   text: "How does a Strands agent decompose a complex task into smaller steps?"
   tags: [strands, reasoning, internals]
+  concept: task_decomposition
+  kind: depth
+  prereqs: [agent_loop]
+  unlocks: [task_decomposition]
 
 - id: q_22
-  text: "How do I expose a Lambda function as a tool to a Strands agent?"
+  text: "How do I expose a Lambda function as a Strands tool?"
   tags: [strands, tools, lambda, deployment]
+  concept: lambda_tools
+  kind: depth
+  prereqs: [custom_tools]
+  unlocks: [lambda_tools]
 
 - id: q_23
   text: "Can a Strands agent query a Bedrock Knowledge Base for RAG?"
   tags: [strands, tools, knowledge-base, rag]
+  concept: knowledge_base
+  kind: adjacent
+  prereqs: [custom_tools]
+  unlocks: [knowledge_base, rag]
 
 - id: q_24
-  text: "How do I attach Bedrock Guardrails to a Strands agent for content filtering?"
+  text: "How do I attach Bedrock Guardrails for content filtering?"
   tags: [strands, guardrails, safety]
+  concept: bedrock_guardrails
+  kind: depth
+  prereqs: [hooks_guardrails]
+  unlocks: [bedrock_guardrails]
 
 - id: q_25
-  text: "How do I call an external REST API from inside a Strands tool?"
+  text: "How do I call an external REST API from a tool?"
   tags: [strands, tools, integrations]
+  concept: rest_apis
+  kind: depth
+  prereqs: [custom_tools]
+  unlocks: [rest_apis]
 
-# Added for the "What is Strands? / Strands vs LangChain" answer cluster —
-# topics those answers raise but the existing bank doesn't drill into.
 - id: q_26
   text: "How is Strands different from Amazon Bedrock Agents (the managed service)?"
   tags: [strands, compare, bedrock]
+  concept: strands_vs_bedrock_agents
+  kind: compare
+  prereqs: [strands_intro]
+  unlocks: [strands_vs_bedrock_agents]
 
 - id: q_27
-  text: "How do I connect MCP (Model Context Protocol) tools to a Strands agent?"
+  text: "How do I connect MCP tools to a Strands agent?"
   tags: [strands, tools, mcp]
+  concept: mcp_integration
+  kind: depth
+  prereqs: [custom_tools]
+  unlocks: [mcp_integration]
 
 - id: q_28
   text: "What built-in tools come with the strands_tools package?"
   tags: [strands, tools, intro]
+  concept: built_in_tools
+  kind: intro
+  prereqs: [strands_intro]
+  unlocks: [built_in_tools]
+
+# v3.1 — entries exercising the extended FollowupQG taxonomy:
+# counterfactual ("what if") + creative ("could X be used for").
+# These expand the kinds the selector can mix into a turn.
+
+- id: q_29
+  text: "What if I want to run Strands without Bedrock?"
+  tags: [strands, alternatives]
+  concept: non_bedrock_models
+  kind: counterfactual
+  prereqs: [strands_intro, bedrock_models]
+  unlocks: [non_bedrock_models]
+
+- id: q_30
+  text: "Could a Strands agent control a robot or IoT device?"
+  tags: [strands, ideas]
+  concept: creative_applications
+  kind: creative
+  prereqs: [custom_tools]
+  unlocks: [creative_applications]
+
+- id: q_31
+  text: "What if my agent loop runs forever?"
+  tags: [strands, internals, safety]
+  concept: max_iterations
+  kind: counterfactual
+  prereqs: [agent_loop]
+  unlocks: [max_iterations]

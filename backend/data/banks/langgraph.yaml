@@ -1,62 +1,139 @@
-# LangGraph question bank. Same schema as the other banks.
-# Tag `intro` = shown on empty thread (max 4 picked).
+# LangGraph question bank. v3 curiosity-engine annotations included.
 
 - id: q_01
   text: "What is LangGraph?"
   tags: [langgraph, intro]
+  concept: langgraph_intro
+  kind: intro
+  prereqs: []
+  unlocks: [langgraph_intro]
 
 - id: q_02
   text: "How is LangGraph different from plain LangChain?"
   tags: [langgraph, intro, compare]
+  concept: langgraph_vs_langchain
+  kind: compare
+  prereqs: [langgraph_intro]
+  unlocks: [langgraph_vs_langchain]
 
 - id: q_03
   text: "What is a StateGraph and when should I use it?"
   tags: [langgraph, intro, state]
+  concept: stategraph
+  kind: depth
+  prereqs: [langgraph_intro]
+  unlocks: [stategraph]
 
 - id: q_04
   text: "How do nodes and edges work in a LangGraph agent?"
   tags: [langgraph, intro, internals]
+  concept: nodes_edges
+  kind: intro
+  prereqs: [langgraph_intro]
+  unlocks: [nodes_edges]
 
 - id: q_05
   text: "What's the difference between plain edges and conditional edges?"
   tags: [langgraph, internals, routing]
+  concept: conditional_edges
+  kind: depth
+  prereqs: [nodes_edges]
+  unlocks: [conditional_edges]
 
 - id: q_06
   text: "How do I add memory and state persistence to a LangGraph agent?"
   tags: [langgraph, memory, checkpoints]
+  concept: memory_persistence
+  kind: adjacent
+  prereqs: [langgraph_intro]
+  unlocks: [memory_persistence]
 
 - id: q_07
   text: "How does checkpointing work in LangGraph?"
   tags: [langgraph, checkpoints, persistence]
+  concept: checkpointing
+  kind: depth
+  prereqs: [memory_persistence]
+  unlocks: [checkpointing]
 
 - id: q_08
   text: "How do I add human-in-the-loop pauses to a graph?"
   tags: [langgraph, human-in-the-loop]
+  concept: human_in_loop
+  kind: adjacent
+  prereqs: [nodes_edges]
+  unlocks: [human_in_loop]
 
 - id: q_09
   text: "How do I stream events from a LangGraph agent?"
   tags: [langgraph, streaming]
+  concept: streaming
+  kind: adjacent
+  prereqs: [langgraph_intro]
+  unlocks: [streaming]
 
 - id: q_10
   text: "What is LangGraph Studio and when is it useful?"
   tags: [langgraph, tooling, debugging]
+  concept: langgraph_studio
+  kind: adjacent
+  prereqs: [langgraph_intro]
+  unlocks: [langgraph_studio]
 
 - id: q_11
   text: "How does LangGraph integrate with LangSmith for tracing?"
   tags: [langgraph, observability, langsmith]
+  concept: langsmith_integration
+  kind: adjacent
+  prereqs: [langgraph_intro]
+  unlocks: [langsmith_integration]
 
 - id: q_12
   text: "How do I build a multi-agent system with LangGraph?"
   tags: [langgraph, multi-agent]
+  concept: multi_agent
+  kind: synthesis
+  prereqs: [stategraph, nodes_edges]
+  unlocks: [multi_agent]
 
 - id: q_13
   text: "How do I handle errors and retries inside a graph?"
   tags: [langgraph, errors, retries]
+  concept: error_handling
+  kind: depth
+  prereqs: [nodes_edges]
+  unlocks: [error_handling]
 
 - id: q_14
   text: "What's the difference between MessageGraph and StateGraph?"
   tags: [langgraph, internals, compare]
+  concept: messagegraph
+  kind: compare
+  prereqs: [stategraph]
+  unlocks: [messagegraph]
 
 - id: q_15
   text: "How is LangGraph different from CrewAI?"
   tags: [langgraph, compare]
+  concept: langgraph_vs_crewai
+  kind: compare
+  prereqs: [langgraph_intro]
+  unlocks: [langgraph_vs_crewai]
+
+# v3.1 — counterfactual + creative kinds
+
+- id: q_16
+  text: "What if my graph has a cycle — does it deadlock?"
+  tags: [langgraph, internals, edge-cases]
+  concept: cycles_and_deadlock
+  kind: counterfactual
+  prereqs: [nodes_edges]
+  unlocks: [cycles_and_deadlock]
+
+- id: q_17
+  text: "Could LangGraph orchestrate a complex research workflow?"
+  tags: [langgraph, ideas, use-cases]
+  concept: research_workflows
+  kind: creative
+  prereqs: [stategraph]
+  unlocks: [research_workflows]
